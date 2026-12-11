@@ -1,0 +1,22 @@
+{
+  "source": "Sanitized snapshot projection from persisted Amazon TR analysis",
+  "target_url": "https://www.amazon.com.tr/",
+  "final_url": "https://www.amazon.com.tr/",
+  "http_status": 202,
+  "snapshot": {
+    "title": "",
+    "body_text": "",
+    "headings": [],
+    "groups": {
+      "security_indicators": [
+        {
+          "kind": "security_indicator",
+          "tag": "div",
+          "id": "challenge-container",
+          "visible": true
+        }
+      ]
+    },
+    "landmarks": {"main": 0}
+  }
+}

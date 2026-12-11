@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="tr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Northstar · Kontrollü demo</title><link rel="stylesheet" href="/static/demo.css"></head>
+<body>
+  <header class="store-header"><a class="store-brand" href="/demo">northstar<span>.</span></a><nav aria-label="Ana gezinme"><a href="/demo">Ana sayfa</a><a href="/demo/catalog">Ürünler</a><a href="#contact">İletişim</a></nav><a class="cart-link" href="/demo/catalog">Sepet <span>0</span></a></header>
+  <main>
+    <section class="hero"><div class="hero-copy"><p class="kicker">GÜNLÜK YAŞAM İÇİN TASARLANDI</p><h1>İyi tasarım,<br><em>daha iyi hissettirir.</em></h1><p>Özenle seçilmiş, uzun ömürlü ev ve yaşam ürünlerini keşfedin.</p><a class="dark-button" href="/demo/catalog">Koleksiyonu keşfet <span>↗</span></a></div><div class="hero-art"><div class="sun"></div><div class="vase vase-one"></div><div class="vase vase-two"></div><div class="plant"><i></i><i></i><i></i></div><div class="art-caption">OBJECTS FOR SLOW LIVING · № 04</div></div></section>
+    <section class="catalog-preview"><div class="section-title"><div><p class="kicker">SEÇİLMİŞ KOLEKSİYON</p><h2>Favori parçalar</h2></div><a href="/demo/catalog">Tüm ürünler <span>→</span></a></div><div id="featured-products" class="product-grid"></div></section>
+    <section class="about-strip"><div class="about-mark">N.</div><div><p class="kicker">DAHA AZ, DAHA İYİ</p><h2>Uzun süre sizinle kalacak<br>parçalar tasarlıyoruz.</h2></div><p>İyi malzeme ve yalın işçilikle hazırlanan günlük nesneler. Her bir ürünü küçük seriler halinde üretiyoruz.</p></section>
+    <section id="contact" class="contact-section"><div><p class="kicker">BİZE ULAŞIN</p><h2>Bir sorunuz mu var?</h2><p>Demo iletişim formu gönderim yapmaz; alan doğrulamasını tarayıcıda gösterir.</p></div><form id="contact-form"><label>Adınız<input name="name" placeholder="Ad Soyad" required></label><label>E-posta<input name="email" type="email" placeholder="demo@example.com" required></label><label>Mesaj<textarea name="message" placeholder="Size nasıl yardımcı olabiliriz?" required></textarea></label><button class="dark-button" type="submit">Mesajı hazırla <span>→</span></button><div id="form-feedback" role="status"></div></form></section>
+  </main>
+  <footer><b>northstar.</b><span>Bu sayfa SiteScope için yerel, kontrollü test demosudur.</span><button class="icon-button" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></button></footer>
+  <div id="product-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden><div class="modal-card"><button id="modal-close" class="modal-close" type="button" aria-label="Pencereyi kapat">×</button><p class="kicker">ÜRÜN DETAYI</p><h2 id="modal-title">Ürün</h2><p id="modal-description"></p><button id="modal-done" type="button" class="dark-button">Tamam <span>✓</span></button></div></div>
+  <script src="/static/demo.js" defer></script>
+</body>
+</html>

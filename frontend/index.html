@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c2d">
+  <title>SiteScope · Web keşif ve test</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/"><span class="brand-mark">S</span><span>sitescope<small>WEB QUALITY STUDIO</small></span></a>
+      <div class="side-label">ÇALIŞMA ALANI</div>
+      <a class="side-link active" href="#overview"><span>◫</span> Genel bakış</a>
+      <a class="side-link" href="#results"><span>⌕</span> Son analiz</a>
+      <a class="side-link" href="#history"><span>◷</span> Geçmiş</a>
+      <div class="sidebar-bottom"><div class="status-dot"></div><div><b>Yerel çalışma alanı</b><small>Docker · Salt okunur tarama</small></div></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar"><div><span class="eyebrow">WEB KEŞİF & TEST OTOMASYONU</span><h1>Kaliteye daha net bakın.</h1></div><a class="top-badge" href="/demo" target="_blank" rel="noreferrer">Kontrollü demoyu aç ↗</a></header>
+
+      <section class="launch-card" id="overview">
+        <div class="section-heading"><div><span class="eyebrow accent">YENİ ANALİZ</span><h2>Bir adresle keşfe başlayın</h2><p>Görünür sayfaları haritalayın, kanıta bağlı kontrolleri çalıştırın.</p></div><span class="shield">◈ Güvenli, salt okunur mod</span></div>
+        <form id="scan-form" class="scan-form">
+          <label class="url-label" for="target-url">Web sitesi adresi</label>
+          <div class="url-row"><span class="url-icon">↗</span><input id="target-url" name="target_url" type="url" placeholder="https://example.com" required autocomplete="url"><button class="primary-button" type="submit"><span>Analizi başlat</span><b>→</b></button></div>
+          <div class="form-options">
+            <label>Sayfa sınırı <select name="max_pages"><option value="8">8 sayfa</option><option value="12" selected>12 sayfa</option><option value="25">25 sayfa</option><option value="50">50 sayfa</option></select></label>
+            <label>Keşif derinliği <select name="max_depth"><option value="1">1 seviye</option><option value="2" selected>2 seviye</option><option value="3">3 seviye</option><option value="5">5 seviye</option></select></label>
+            <label class="ai-option" for="ai-mode">Analiz modu <select id="ai-mode" name="ai_mode"><option value="rules">Kural tabanlı</option><option value="local">Yerel AI · Ollama</option><option value="cloud">Bulut AI · OpenAI</option></select><small id="ai-capability">Yerel model durumu kontrol ediliyor…</small></label>
+          </div>
+          <p class="safety-note">Yalnızca test izniniz olan sitelerde kullanın. CAPTCHA veya erişim engeli görülürse tarama durur.</p>
+          <div id="form-message" class="form-message" role="status"></div>
+        </form>
+        <div class="demo-callout"><div class="demo-symbol">✦</div><div><b>Önce güvenli demoda deneyin</b><span>Arama, filtre, sıralama, form, modal ve locator onarımı içeren yerel örnek.</span></div><button id="demo-run" class="secondary-button" type="button">Demo analizini çalıştır <span>→</span></button></div>
+      </section>
+
+      <section class="metrics-grid" id="metrics" aria-label="Analiz özeti">
+        <article class="metric-card"><div class="metric-label">KEŞFEDİLEN SAYFA</div><div class="metric-value" id="metric-pages">—</div><div class="metric-foot">Aynı alan adı içinde</div><span class="metric-icon blue">▤</span></article>
+        <article class="metric-card"><div class="metric-label">TEST SENARYOSU</div><div class="metric-value" id="metric-tests">—</div><div class="metric-foot">Kanıt temelli kapsam</div><span class="metric-icon purple">◉</span></article>
+        <article class="metric-card"><div class="metric-label">BAŞARILI</div><div class="metric-value" id="metric-pass">—</div><div class="metric-foot">Doğrulanmış kontroller</div><span class="metric-icon green">✓</span></article>
+        <article class="metric-card"><div class="metric-label">BAŞARISIZ</div><div class="metric-value" id="metric-fail">—</div><div class="metric-foot">İnceleme gerektirenler</div><span class="metric-icon red">!</span></article>
+      </section>
+
+      <section class="panel progress-panel" id="progress-panel" hidden>
+        <div class="panel-title"><div><span class="eyebrow accent">CANLI DURUM</span><h2 id="run-status-title">Analiz sürüyor</h2></div><span id="run-spinner" class="spinner"></span></div>
+        <div class="progress-track"><span id="progress-bar"></span></div><p id="run-progress-text">İş kuyruğa alındı…</p>
+      </section>
+
+      <section class="results-section" id="results">
+        <div class="section-heading results-heading"><div><span class="eyebrow accent">RAPOR</span><h2>Keşif ve test sonuçları</h2><p id="report-subtitle">Bir analiz tamamlandığında ayrıntılar burada görünür.</p></div><div class="export-actions" id="export-actions" hidden><button data-export="html">HTML ↓</button><button data-export="json">JSON ↓</button><button data-export="csv">CSV ↓</button></div></div>
+        <div id="empty-state" class="empty-state"><div class="empty-orbit">◎</div><b>Henüz rapor yok</b><span>Bir site adresi girin veya kontrollü demoyu çalıştırın.</span></div>
+        <article class="panel history-panel" id="history"><div class="panel-title"><div><span class="eyebrow">KALICI GEÇMİŞ</span><h3>Önceki analizler</h3></div><button id="refresh-history" class="quiet-button">Yenile ↻</button></div><div id="history-list" class="history-list"></div></article>
+        <div id="report-content" hidden>
+          <div id="report-state-banner" class="report-state-banner" role="status" hidden></div>
+          <div class="report-grid">
+            <article class="panel modules-panel"><div class="panel-title"><div><span class="eyebrow">SİTE MODELİ</span><h3>Keşfedilen modüller</h3></div><span class="soft-count" id="module-count">0</span></div><div id="site-type" class="site-type"></div><div id="modules-list" class="modules-list"></div></article>
+            <article class="panel coverage-panel"><div class="panel-title"><div><span class="eyebrow">TEST KAPSAMI</span><h3>Çalıştırma ve modül özeti</h3></div><span id="coverage-label" class="coverage-value">0%</span></div><div class="coverage-rail"><span id="coverage-fill"></span></div><div id="status-breakdown" class="status-breakdown"></div><div id="module-coverage-list" class="module-coverage-list"></div><div class="chart-legend"><span><i class="dot pass"></i>PASS</span><span><i class="dot fail"></i>FAIL</span><span><i class="dot blocked"></i>BLOCKED</span><span><i class="dot skipped"></i>SKIP</span></div></article>
+          </div>
+          <div class="report-grid map-grid">
+            <article class="panel"><div class="panel-title"><div><span class="eyebrow">SİSTEM HARİTASI</span><h3>Sayfa ve modül ilişkileri</h3></div><span class="soft-count" id="map-edge-count">0 bağlantı</span></div><div id="system-map" class="system-map"></div></article>
+            <article class="panel"><div class="panel-title"><div><span class="eyebrow">GÖZLENEN ÖĞELER</span><h3>Element envanteri</h3></div><span class="soft-count" id="element-count">0 öğe</span></div><div id="element-inventory" class="element-inventory"></div><div class="relationship-heading">Keşfedilen ilişkiler</div><div id="relationship-list" class="relationship-list"></div></article>
+          </div>
+          <article class="panel sitemap-panel"><div class="panel-title"><div><span class="eyebrow">GEZİNME YAPISI</span><h3>Site haritası ve yönlendirmeler</h3></div><span class="soft-count" id="page-count">0 sayfa</span></div><div id="sitemap-list" class="sitemap-list"></div></article>
+          <article class="panel tests-panel"><div class="panel-title"><div><span class="eyebrow">KANITLI KONTROLLER</span><h3>Test senaryoları</h3></div><select id="status-filter" aria-label="Test durumuna göre filtrele"><option value="ALL">Tüm durumlar</option><option>PASS</option><option>FAIL</option><option>BLOCKED</option><option>SKIP</option><option>ERROR</option><option>NOT_RUN</option></select></div><div class="table-wrap"><table><thead><tr><th>ID / MODÜL</th><th>TEST ADI</th><th>SONUÇ</th><th>SÜRE</th><th>KANIT</th></tr></thead><tbody id="tests-body"></tbody></table></div></article>
+          <article class="panel ai-runtime-panel"><div class="panel-title"><div><span class="eyebrow">AI ÇALIŞMA KAYDI</span><h3>Model, ölçümler ve öneriler</h3></div><span id="ai-run-mode" class="mode-badge">Kural tabanlı</span></div><div id="ai-runtime-summary" class="ai-runtime-summary"></div><div id="ai-performance" class="ai-performance"></div><div class="ai-detail-grid"><section><h4>AI modül önerileri</h4><div id="ai-modules" class="ai-list"></div></section><section><h4>Sayfalar arası bağlantı yorumları</h4><div id="ai-relations" class="ai-list"></div></section><section><h4>Olası kullanıcı akışları</h4><div id="ai-user-flows" class="ai-list"></div></section><section><h4>Önerilen senaryolar</h4><div id="ai-scenarios" class="ai-list"></div></section><section><h4>Locator alternatifleri</h4><div id="ai-locators" class="ai-list"></div></section><section><h4>Başarısız testlere ilişkin varsayımlar</h4><div id="ai-failures" class="ai-list"></div></section></div><div id="ai-mode-comparison" class="ai-comparison"></div><details class="ai-rejected"><summary>Reddedilen veya doğrulanamayan çıkarımlar</summary><div id="ai-rejected-list" class="ai-list"></div></details></article>
+          <div class="report-grid bottom-grid">
+            <article class="panel"><div class="panel-title"><div><span class="eyebrow">ANALİZ MODU</span><h3>Gözlem ve çıkarımlar</h3></div><span id="ai-mode-badge" class="mode-badge">Kural tabanlı</span></div><div id="ai-summary" class="insight-text"></div><div id="flows-list" class="flows-list"></div></article>
+            <article class="panel"><div class="panel-title"><div><span class="eyebrow">KÖK NEDEN</span><h3>Başarısız ve engellenen testler</h3></div></div><div id="root-cause-list" class="root-cause-list"></div></article>
+            <article class="panel"><div class="panel-title"><div><span class="eyebrow">KARAR KAYDI</span><h3>Öneriler ve self-healing</h3></div></div><ul id="recommendations" class="recommendations"></ul><div id="healing-list" class="healing-list"></div></article>
+          </div>
+        </div>
+      </section>
+      <footer>SiteScope · Bu araç yalnızca gözlenen kanıtı raporlar. Bilinmeyen davranışlar başarılı sayılmaz.</footer>
+    </main>
+  </div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

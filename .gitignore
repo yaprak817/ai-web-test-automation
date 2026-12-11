@@ -1,0 +1,41 @@
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+
+# Python, test, and editor artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+.idea/
+.vscode/
+
+# Persistent application and model data
+data/
+reports/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+logs/
+ollama_models/
+ollama_telemetry/
+
+# Local screenshots; only curated documentation captures are published
+screenshots/*
+!screenshots/.gitkeep
+documentation/screenshots/*
+!documentation/screenshots/*.png
+
+# OS and generated files
+.DS_Store
+Thumbs.db
+*.tmp
+
+# IDE-generated modernization telemetry and hooks are workstation-specific
+.github/modernize/

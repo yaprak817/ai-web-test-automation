@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="tr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ürünler · Northstar</title><link rel="stylesheet" href="/static/demo.css"></head>
+<body>
+  <header class="store-header"><a class="store-brand" href="/demo">northstar<span>.</span></a><nav aria-label="Ana gezinme"><a href="/demo">Ana sayfa</a><a href="/demo/catalog" aria-current="page">Ürünler</a><a href="/demo#contact">İletişim</a></nav><a class="cart-link" href="/demo/catalog">Sepet <span>0</span></a></header>
+  <main class="catalog-page"><p class="kicker">NORTHSTAR · 2026 KOLEKSİYONU</p><h1>Günlük nesneler.</h1><p class="catalog-intro">Sade formlar, iyi malzemeler ve düşünülmüş detaylar.</p>
+    <section class="catalog-controls" role="search"><label class="search-wrap"><span>⌕</span><input id="productSearch" type="search" placeholder="Ürün ara" aria-label="Ürün ara"></label><label>Kategori<select id="category-filter" aria-label="Kategoriye göre filtrele"><option value="all">Tüm kategoriler</option><option value="home">Ev</option><option value="lighting">Aydınlatma</option><option value="textile">Tekstil</option></select></label><label>Sırala<select id="sort-select" aria-label="Ürünleri sırala"><option value="featured">Öne çıkanlar</option><option value="low">Fiyat: düşükten yükseğe</option><option value="high">Fiyat: yüksekten düşüğe</option></select></label><label class="stock-toggle"><input id="stock-filter" type="checkbox"> Stoktakiler</label></section>
+    <div id="result-count" class="result-count" aria-live="polite"></div><div id="catalog-products" class="product-grid catalog-grid"></div>
+    <table class="inventory-table"><caption>Demo stok özeti</caption><thead><tr><th>Ürün kodu</th><th>Ürün</th><th>Stok</th></tr></thead><tbody><tr><td>NS-014</td><td>Terra vazo</td><td>12</td></tr><tr><td>NS-022</td><td>Halo masa lambası</td><td>0</td></tr><tr><td>NS-031</td><td>Haven keten örtü</td><td>8</td></tr></tbody></table>
+  </main><footer><b>northstar.</b><span>Kontrollü demo · Form ve satın alma işlemleri gönderilmez.</span><a href="/demo">Ana sayfaya dön ↑</a></footer>
+  <div id="product-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden><div class="modal-card"><button id="modal-close" class="modal-close" type="button" aria-label="Pencereyi kapat">×</button><p class="kicker">ÜRÜN DETAYI</p><h2 id="modal-title">Ürün</h2><p id="modal-description"></p><button id="modal-done" type="button" class="dark-button">Tamam <span>✓</span></button></div></div>
+  <script src="/static/demo.js" defer></script>
+</body>
+</html>
